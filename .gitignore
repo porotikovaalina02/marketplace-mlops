@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/raw/
+mlruns/
+mlartifacts/
+mlflow.db
+airflow.db
+airflow_home/
+logs/
+*.log
+.pytest_cache/
+.ipynb_checkpoints/
