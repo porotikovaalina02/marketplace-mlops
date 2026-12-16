@@ -1,0 +1,20 @@
+{"id": "KE-01", "category": "normal", "input": {"text": "Кабель USB-C для зарядки телефона, 1,8 м"}, "expected": "Кабели", "status": 200}
+{"id": "KE-02", "category": "boundary", "input": {"text": "Шнур USB-A — micro USB, 2 метра, без блока питания"}, "expected": "Кабели", "status": 200}
+{"id": "KE-03", "category": "normal", "input": {"text": "Переходник с USB-C на HDMI для монитора"}, "expected": "Адаптеры и переходники", "status": 200}
+{"id": "KE-04", "category": "boundary", "input": {"text": "Компактный адаптер Type-C на USB-A без кабеля"}, "expected": "Адаптеры и переходники", "status": 200}
+{"id": "KE-05", "category": "normal", "input": {"text": "Внешний аккумулятор для телефона 15 000 мАч"}, "expected": "Внешние аккумуляторы", "status": 200}
+{"id": "KE-06", "category": "boundary", "input": {"text": "Power Bank со встроенным шнуром и фонариком, 12000 mAh"}, "expected": "Внешние аккумуляторы", "status": 200}
+{"id": "KE-07", "category": "normal", "input": {"text": "Сетевое зарядное устройство USB-C 35 Вт"}, "expected": "Сетевые зарядные устройства", "status": 200}
+{"id": "KE-08", "category": "boundary", "input": {"text": "Блок питания в розетку 220 В с кабелем для смартфона"}, "expected": "Сетевые зарядные устройства", "status": 200}
+{"id": "KE-09", "category": "normal", "input": {"text": "Автомобильное зарядное устройство на три USB-порта"}, "expected": "Автомобильные зарядные устройства", "status": 200}
+{"id": "KE-10", "category": "boundary", "input": {"text": "Зарядка в прикуриватель 12–24 В с проводом для телефона"}, "expected": "Автомобильные зарядные устройства", "status": 200}
+{"id": "KE-11", "category": "normal", "input": {"text": "Проводные наушники для занятий за компьютером с микрофоном"}, "expected": "Проводные наушники", "status": 200}
+{"id": "KE-12", "category": "boundary", "input": {"text": "Наушники для ноутбука, штекер 3,5 мм, шнур 1,2 м"}, "expected": "Проводные наушники", "status": 200}
+{"id": "KE-13", "category": "normal", "input": {"text": "Беспроводные наушники с зарядным футляром и шумоподавлением"}, "expected": "Беспроводные наушники", "status": 200}
+{"id": "KE-14", "category": "boundary", "input": {"text": "Bluetooth-наушники с микрофоном, в комплекте кабель для зарядки"}, "expected": "Беспроводные наушники", "status": 200}
+{"id": "KE-15", "category": "invalid", "input": {}, "expected": null, "status": 422}
+{"id": "KE-16", "category": "invalid", "input": {"text": null}, "expected": null, "status": 422}
+{"id": "KE-17", "category": "invalid", "input": {"text": 123}, "expected": null, "status": 422}
+{"id": "KE-18", "category": "invalid", "input": {"text": ""}, "expected": null, "status": 422}
+{"id": "KE-19", "category": "invalid", "input": {"text": "   "}, "expected": null, "status": 422}
+{"id": "KE-20", "category": "invalid", "input": {"text": "ааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааа"}, "expected": null, "status": 422}

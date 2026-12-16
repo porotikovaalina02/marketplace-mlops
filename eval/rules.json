@@ -1,0 +1,11 @@
+{
+    "version": "v1",
+    "sha256": "92b9bbc8c5cd474093e5c5c1df70a5e6242cc89a815495275a1e7c3f53d85c2b",
+    "labels": ["Кабели", "Адаптеры и переходники", "Внешние аккумуляторы", "Сетевые зарядные устройства", "Автомобильные зарядные устройства", "Проводные наушники", "Беспроводные наушники"],
+    "max_chars": 200,
+    "dev_macro_f1_min": 0.90,
+    "dev_min_recall": 0.80,
+    "eval_min_correct": 11,
+    "invalid_required": 6,
+    "allow_metric_degradation": false
+}
