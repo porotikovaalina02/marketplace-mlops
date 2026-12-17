@@ -1,0 +1,23 @@
+{
+  "model_uri": "models:/KazanExpressClassifier/1",
+  "training_run_id": "5542616d28e94ee4b364ccaebed9b166",
+  "gate_run_id": "dbfe2d08d971481ca2316c8343203b6c",
+  "policy": {
+    "confidence_threshold": 0.7,
+    "target_selective_accuracy": 0.98
+  },
+  "target_reached": true,
+  "metrics": {
+    "test_size": 2100,
+    "test_accuracy": 0.9576190476190476,
+    "test_macro_f1": 0.9577245603067961,
+    "test_min_recall": 0.9366666666666666,
+    "test_errors": 89,
+    "auto_count": 1864,
+    "review_count": 236,
+    "auto_errors": 34,
+    "coverage": 0.8876190476190476,
+    "review_rate": 0.11238095238095239,
+    "selective_accuracy": 0.9817596566523605
+  }
+}
