@@ -1,0 +1,12 @@
+services:
+  api:
+    image: kazanexpress-api:${API_TAG:-v1}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    environment:
+      MLFLOW_TRACKING_URI: "${API_MLFLOW_URI:-http://host.docker.internal:5000}"
+      MLFLOW_HTTP_REQUEST_TIMEOUT: "10"
+      MLFLOW_HTTP_REQUEST_MAX_RETRIES: "2"

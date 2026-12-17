@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!requirements.txt
+!app/
+app/*
+!app/*.py
+!eval/
+eval/*
+!eval/rules.json
+!eval/review_policy.json
