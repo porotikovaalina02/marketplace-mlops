@@ -1,0 +1,7 @@
+FROM apache/airflow:3.4.1-python3.12
+USER airflow
+COPY requirements.txt /tmp/project-requirements.txt
+RUN python -m venv /home/airflow/mlenv && \
+    /home/airflow/mlenv/bin/python -m pip install --no-cache-dir -r /tmp/project-requirements.txt && \
+    /home/airflow/mlenv/bin/python -m pip check && \
+    /home/airflow/mlenv/bin/python -c "import mlflow.sklearn, sklearn"

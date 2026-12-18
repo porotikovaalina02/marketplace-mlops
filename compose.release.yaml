@@ -1,0 +1,13 @@
+services:
+  airflow:
+    image: kazanexpress-airflow:3.4.1-ml-v1
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+    environment:
+      MLFLOW_HTTP_REQUEST_TIMEOUT: "20"
+      MLFLOW_HTTP_REQUEST_MAX_RETRIES: "2"
+    volumes:
+      - ./pipeline:/opt/project/pipeline:ro
+      - ./eval:/opt/project/eval:ro
+      - ./data/processed:/opt/project/data/processed:ro
