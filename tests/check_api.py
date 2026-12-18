@@ -17,7 +17,7 @@ def main():
     raw = (EVAL / (rules["version"] + ".jsonl")).read_bytes()
     check(hashlib.sha256(raw).hexdigest() == rules["sha256"], "Проверь SHA-256 eval")
     cases = [json.loads(line) for line in raw.decode("utf-8-sig").splitlines() if line.strip()]
-    url = os.getenv("API_URL", "http://127.0.0.1:8000")
+    url = os.getenv("API_URL", "http://127.0.0.1:18000")
     with httpx.Client(base_url = url, timeout = 15, trust_env = False) as client:
         health = client.get("/health")
         health.raise_for_status()
@@ -49,8 +49,7 @@ def main():
                 print(case["id"], "предсказано:", data["category"])
         print(f"Верных категорий: {correct}/{len(ids)}")
         print(f"HTTP 422: {rejected}/{rules['invalid_required']}")
-        check(correct >= rules["eval_min_correct"] and rejected == rules["invalid_required"],
-              "Проверка API не пройдена")
+        check(correct >= rules["eval_min_correct"] and rejected == rules["invalid_required"], "Проверка API не пройдена")
         print("API: PASS")
 
 if __name__ == "__main__":
