@@ -12,3 +12,4 @@ logs/
 *.log
 .pytest_cache/
 .ipynb_checkpoints/
+.env

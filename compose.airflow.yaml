@@ -1,0 +1,50 @@
+name: kazanexpress-airflow
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: airflow
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: "${AIRFLOW_DB_PASSWORD:?Set AIRFLOW_DB_PASSWORD in .env}"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "airflow", "-d", "airflow"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  airflow:
+    image: apache/airflow:3.4.1-python3.12
+    command: standalone
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: "postgresql+psycopg2://airflow:${AIRFLOW_DB_PASSWORD:?Set AIRFLOW_DB_PASSWORD in .env}@postgres:5432/airflow"
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__PARALLELISM: "2"
+      AIRFLOW__CORE__MAX_ACTIVE_RUNS_PER_DAG: "1"
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__DAG_PROCESSOR__PARSING_PROCESSES: "1"
+      AIRFLOW__API__WORKERS: "1"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS: "admin:admin"
+      AIRFLOW__CORE__EXECUTION_API_SERVER_URL: "http://127.0.0.1:8080/execution/"
+      MLFLOW_TRACKING_URI: "http://host.docker.internal:5000"
+    volumes:
+      - airflow_home:/opt/airflow
+      - ./dags:/opt/airflow/dags:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json, urllib.request as u; d=json.load(u.urlopen('http://127.0.0.1:8080/api/v2/monitor/health',timeout=5)); exit(int(any(d[k]['status']!='healthy' for k in ('metadatabase','scheduler'))))"]
+      interval: 15s
+      timeout: 8s
+      start_period: 120s
+      retries: 6
+    stop_grace_period: 45s
+
+volumes:
+  pgdata:
+  airflow_home:
