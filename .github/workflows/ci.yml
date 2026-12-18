@@ -27,10 +27,10 @@ jobs:
       - name: Check Python syntax
         run: python3 -m compileall -q app pipeline dags tests
 
-      - name: Test the API and quality gate without network access
+      - name: Test the API, monitoring and quality gate without network access
         run: |
           docker run --rm --network none \
             -v "$PWD/tests:/service/tests:ro" \
             -v "$PWD/pipeline:/service/pipeline:ro" \
             -v "$PWD/eval/v1.jsonl:/service/eval/v1.jsonl:ro" \
-            kazanexpress-api:ci python -m unittest discover -s tests -p 'test_ci.py' -v
+            kazanexpress-api:ci python -m unittest discover -s tests -p 'test_*.py' -v

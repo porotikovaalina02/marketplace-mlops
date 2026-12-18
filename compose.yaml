@@ -1,6 +1,6 @@
 services:
   api:
-    image: kazanexpress-api:${API_TAG:-v1}
+    image: kazanexpress-api:${API_TAG:-v2}
     build:
       context: .
       dockerfile: Dockerfile
@@ -10,3 +10,6 @@ services:
       MLFLOW_TRACKING_URI: "${API_MLFLOW_URI:-http://host.docker.internal:5000}"
       MLFLOW_HTTP_REQUEST_TIMEOUT: "10"
       MLFLOW_HTTP_REQUEST_MAX_RETRIES: "2"
+      PREDICTION_LOG: /service/logs/predictions.jsonl
+    volumes:
+      - ./logs:/service/logs

@@ -1,8 +1,8 @@
 import logging
 from contextlib import asynccontextmanager
-from uuid import uuid4
 from fastapi import FastAPI, HTTPException, Request
 from .model import Classifier, load_classifier
+from .monitoring import monitor, open_log
 from .schemas import Prediction, Product
 
 logger = logging.getLogger("uvicorn.error")
@@ -15,15 +15,27 @@ async def lifespan(app: FastAPI):
         app.state.classifier = classifier
         logger.info("Загружена %s, версия %s", classifier.name, classifier.version)
     except Exception:
-        logger.exception("Ошибка загрузки модели. Проверь MLflow и перезапусти API")
-    yield
-    app.state.classifier = None
+        logger.exception("Ошибка загрузки модели. Проверь MLflow и перезапусти API.")
+    app.state.prediction_log = open_log()
+    try:
+        yield
+    finally:
+        if app.state.prediction_log is not None:
+            app.state.prediction_log.close()
+        app.state.classifier = None
 
-app = FastAPI(title = "KazanExpress Classification API", description = "Сервис классификации товаров маркетплейса", version = "1.0.0", lifespan = lifespan)
+app = FastAPI(
+    title = "KazanExpress Classification API",
+    description = "Сервис классификации товаров маркетплейса",
+    version = "1.0.0",
+    lifespan = lifespan
+)
+app.middleware("http")(monitor)
+
 def get_classifier(request: Request) -> Classifier:
     classifier = request.app.state.classifier
     if classifier is None:
-        raise HTTPException(status_code = 503, detail = "Модель недоступна")
+        raise HTTPException(status_code=503, detail="Модель недоступна")
     return classifier
 
 @app.get("/health")
@@ -41,8 +53,16 @@ def version(request: Request):
         "confidence_threshold": classifier.threshold
     }
 
-@app.post("/predict", response_model = Prediction)
+@app.post("/predict", response_model=Prediction)
 def predict(product: Product, request: Request):
     classifier = get_classifier(request)
     category, confidence = classifier.predict(product.text)
-    return Prediction(category = category, confidence = confidence, requires_review = confidence < classifier.threshold, model_version = classifier.version, request_id = uuid4())
+    prediction = Prediction(
+        category = category,
+        confidence = confidence,
+        requires_review = confidence < classifier.threshold,
+        model_version = classifier.version,
+        request_id = request.state.request_id
+    )
+    request.state.prediction = prediction
+    return prediction
