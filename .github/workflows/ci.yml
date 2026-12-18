@@ -1,0 +1,36 @@
+name: KazanExpress CI
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Validate Compose configuration
+        env:
+          AIRFLOW_DB_PASSWORD: ci-placeholder
+        run: |
+          docker compose config --quiet
+          docker compose -f compose.airflow.yaml -f compose.release.yaml config --quiet
+
+      - name: Build API image
+        run: docker build -t kazanexpress-api:ci .
+
+      - name: Check Python syntax
+        run: python3 -m compileall -q app pipeline dags tests
+
+      - name: Test the API and quality gate without network access
+        run: |
+          docker run --rm --network none \
+            -v "$PWD/tests:/service/tests:ro" \
+            -v "$PWD/pipeline:/service/pipeline:ro" \
+            -v "$PWD/eval/v1.jsonl:/service/eval/v1.jsonl:ro" \
+            kazanexpress-api:ci python -m unittest discover -s tests -p 'test_ci.py' -v
