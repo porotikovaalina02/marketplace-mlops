@@ -1,7 +1,7 @@
 # Паспорт проекта · KazanExpress
 
-**Алина Поротикова · Вариант В · scikit-learn на CPU**  
-[Репозиторий](https://github.com/porotikovaalina02/marketplace-mlops) · [Проверенный исходный код 15162cb](https://github.com/porotikovaalina02/marketplace-mlops/commit/15162cbc7bf94ee14bbc4b9337343f80b1ef4e86) · [Запуск и диагностика](README.md)
+**Алина Поротикова · Вариант В из задания · scikit-learn на CPU**  
+[Репозиторий](https://github.com/porotikovaalina02/marketplace-mlops) · [Проверка отката 15162cb](https://github.com/porotikovaalina02/marketplace-mlops/commit/15162cbc7bf94ee14bbc4b9337343f80b1ef4e86) · [Документация и настройки API 2c31bce](https://github.com/porotikovaalina02/marketplace-mlops/commit/2c31bce932e0d692d700317dfc3299033fa30108) · [Запуск и диагностика](README.md)
 
 ## Задача и результат
 Продавец создаёт карточку товара на маркетплейсе. По названию сервис предлагает одну из семи категорий электронных аксессуаров. При уверенности ниже 0,70 требуется дополнительная проверка. Классификатор всегда выбирает одну из семи меток, поэтому на товарах за пределами этого ассортимента рекомендация может быть ошибочной даже при высокой уверенности.
@@ -39,6 +39,8 @@
 
 [DAG kazanexpress_release](dags/kazanexpress_release.py) выполняет prepare → evaluate → validate → publish. При обратном сравнении validate блокирует снижение Macro F1. Повторный PASS той же модели сохраняет версию 1. [Подтверждение запусков](docs/operations.md).
 
-FastAPI предоставляет GET /health, GET /version и POST /predict. Образ `kazanexpress-api:v2`, [CI № 3](https://github.com/porotikovaalina02/marketplace-mlops/actions/runs/50315777197), 20 автономных тестов. При [откате](docs/rollback.md) v2 → v1 → v2 каждый образ прошёл 14/14 и 6/6. Реестр содержал одну версию модели. Переключение между разными моделями проверено только в автономных тестах.
+FastAPI предоставляет GET /health, GET /version и POST /predict. Образ `kazanexpress-api:v2`. При [откате](docs/rollback.md) v2 → v1 → v2 каждый образ прошёл 14/14 и 6/6. Реестр содержал одну версию модели. Переключение между разными моделями проверено только в автономных тестах.
+
+[GitHub Actions](https://github.com/porotikovaalina02/marketplace-mlops/actions/workflows/ci.yml?query=branch%3Amain) показывает статус и коммит каждого запуска в main. Запуск № 4 для `2c31bce` прошёл успешно. После 20 автономных тестов выполняется [отдельный шаг оценки](pipeline/ci_gate.py). Он заново вычисляет метрики на dev и eval и завершает CI с ошибкой при нарушении любого критерия. Публикация в MLflow выполняется отдельно.
 
 [Логи, пороги реакции и затраты](docs/operations.md). На 20 запросах p95 обработки 6,391 мс, 5xx отсутствовали. Один запрос содержит одну строку до 200 символов. Текст в журнал предсказаний не записывается. Платных обращений к модели нет.

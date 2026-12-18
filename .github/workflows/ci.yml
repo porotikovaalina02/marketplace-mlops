@@ -34,3 +34,12 @@ jobs:
             -v "$PWD/pipeline:/service/pipeline:ro" \
             -v "$PWD/eval/v1.jsonl:/service/eval/v1.jsonl:ro" \
             kazanexpress-api:ci python -m unittest discover -s tests -p 'test_*.py' -v
+
+      - name: Run quality gate on dev and versioned eval
+        run: |
+          docker run --rm --network none \
+            -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=1 -e MPLBACKEND=Agg \
+            -v "$PWD/pipeline:/service/pipeline:ro" \
+            -v "$PWD/data/processed:/service/data/processed:ro" \
+            -v "$PWD/eval:/service/eval:ro" \
+            kazanexpress-api:ci python pipeline/ci_gate.py
